@@ -13,7 +13,7 @@ const filledShelves = shelves
 
 <Layout
   title="Game Library | The Game House · North Providence"
-  description={`Browse all ${games.length} board games on our shelves — strategy, party, co-op, trivia, classics and more.`}
+  description={`Browse 200+ board games on our shelves: strategy, party, co-op, trivia, classics and more.`}
 >
   <Navbar />
   <main class="library">
@@ -22,8 +22,8 @@ const filledShelves = shelves
       <h1 class="library__title">Browse Our Shelf</h1>
       <div class="divider divider--center"></div>
       <p class="library__intro">
-        {games.length} games and counting. Pull a box off the shelf to see who it's for —
-        and if you're not sure how to play, our staff will teach you.
+        200+ games and counting. Pull a box off the shelf to see who it's for.
+        Not sure how to play? Our staff will teach you.
       </p>
     </header>
 
@@ -83,6 +83,14 @@ const filledShelves = shelves
           </button>
         </div>
 
+        <div class="toolbar__sort" id="sort-group" role="group" aria-label="Sort list" hidden>
+          <span class="toolbar__select-label">Sort</span>
+          <div class="toolbar__chips">
+            <button type="button" class="chip sort-btn is-active" data-sort="shelf" aria-pressed="true">By shelf</button>
+            <button type="button" class="chip sort-btn" data-sort="az" aria-pressed="false">A-Z</button>
+          </div>
+        </div>
+
         <p class="toolbar__status" aria-live="polite">
           <span id="f-count">Showing all {games.length} games</span>
           <button type="button" class="toolbar__reset" id="f-reset" hidden>Clear filters</button>
@@ -90,16 +98,23 @@ const filledShelves = shelves
       </div>
     </div>
 
-    <nav class="library__jump container" aria-label="Jump to shelf">
-      {filledShelves.map((shelf) => (
-        <a href={`#shelf-${shelf.key}`}>{shelf.label}</a>
-      ))}
-    </nav>
+    <div class="library__body" id="library-view">
+      <nav class="library__jump container" aria-label="Jump to shelf">
+        {filledShelves.map((shelf) => (
+          <a href={`#shelf-${shelf.key}`}>{shelf.label}</a>
+        ))}
+      </nav>
 
-    <div class="container library__shelves" id="library-view">
-      {filledShelves.map((shelf) => (
-        <GameShelf id={`shelf-${shelf.key}`} label={shelf.label} blurb={shelf.blurb} games={shelf.games} withList />
-      ))}
+      <div class="container library__shelves">
+        <div class="library__cats">
+          {filledShelves.map((shelf) => (
+            <GameShelf id={`shelf-${shelf.key}`} label={shelf.label} blurb={shelf.blurb} games={shelf.games} withList />
+          ))}
+        </div>
+        <div class="library__az">
+          <GameShelf id="shelf-az" games={[...games].sort(byName)} listOnly />
+        </div>
+      </div>
     </div>
 
     <dialog class="game-card" id="game-dialog" aria-labelledby="gc-name">
@@ -114,7 +129,7 @@ const filledShelves = shelves
           <div><dt>Difficulty</dt><dd><span class="dots" id="gc-dots"></span> <span id="gc-difficulty"></span></dd></div>
         </dl>
         <p class="game-card__desc" id="gc-desc"></p>
-        <p class="game-card__teach">🙋 Never played it? Ask our staff — we'll teach you.</p>
+        <p class="game-card__teach">🙋 Never played it? Ask our staff and we'll teach you.</p>
         <a href="/#cta" class="game-card__cta">Reserve a Spot</a>
       </div>
     </dialog>
@@ -123,7 +138,8 @@ const filledShelves = shelves
 </Layout>
 
 <script>
-  // Every game appears twice: as a spine (shelf view) and as a row (list view).
+  // Every game appears three times: as a spine (shelf view), as a row in its shelf's list,
+  // and as a row in the A-Z list. Filters apply to all of them.
   const items = [...document.querySelectorAll<HTMLButtonElement>(".spine[data-game], .game-row[data-game]")];
   const spines = items.filter((el) => el.classList.contains("spine"));
   const shelfEls = [...document.querySelectorAll<HTMLElement>("[data-shelf]")];
@@ -167,15 +183,17 @@ const filledShelves = shelves
       if (ok && item.classList.contains("spine")) shown++;
     }
     for (const shelf of shelfEls) {
-      const n = shelf.querySelectorAll(".spine:not(.is-dim)").length;
+      // Shelves count their spines; the A-Z list has only rows.
+      const kind = shelf.querySelector(".spine") ? ".spine" : ".game-row";
+      const n = shelf.querySelectorAll(`${kind}:not(.is-dim)`).length;
       shelf.classList.toggle("is-empty", n === 0);
       const label = shelf.querySelector("[data-shelf-count]");
-      const total = shelf.querySelectorAll(".spine").length;
+      const total = shelf.querySelectorAll(kind).length;
       if (label) label.textContent = active ? `${n} of ${total}` : `${total} games`;
     }
     count.textContent = active
       ? shown === 0
-        ? "No games match — try loosening a filter"
+        ? "No games match. Try loosening a filter."
         : `${shown} game${shown === 1 ? "" : "s"} match`
       : `Showing all ${spines.length} games`;
     reset.hidden = !active;
@@ -208,8 +226,7 @@ const filledShelves = shelves
     const d = spine.dataset;
     const band = $("gc-band");
     band.style.background = spine.style.getPropertyValue("--spine-bg");
-    $("gc-category").textContent =
-      spine.closest("[data-shelf]")?.querySelector(".shelf__label")?.textContent ?? "";
+    $("gc-category").textContent = d.shelfLabel ?? "";
     $("gc-name").textContent = d.name!;
     $("gc-players").textContent = d.players!;
     $("gc-time").textContent = d.timeLabel!;
@@ -236,6 +253,7 @@ const filledShelves = shelves
 
   function setView(mode: string) {
     view.classList.toggle("is-list", mode === "list");
+    $("sort-group").hidden = mode !== "list";
     viewBtns.forEach((b) => {
       const on = b.dataset.view === mode;
       b.classList.toggle("is-active", on);
@@ -244,8 +262,24 @@ const filledShelves = shelves
     try { localStorage.setItem("gh-library-view", mode); } catch {}
   }
   viewBtns.forEach((b) => b.addEventListener("click", () => setView(b.dataset.view!)));
+
+  // ── List sort: grouped by shelf, or every game A-Z (remembered per visitor) ──
+  const sortBtns = [...document.querySelectorAll<HTMLButtonElement>(".sort-btn")];
+
+  function setSort(mode: string) {
+    view.classList.toggle("is-az", mode === "az");
+    sortBtns.forEach((b) => {
+      const on = b.dataset.sort === mode;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    try { localStorage.setItem("gh-library-sort", mode); } catch {}
+  }
+  sortBtns.forEach((b) => b.addEventListener("click", () => setSort(b.dataset.sort!)));
+
   try {
     if (localStorage.getItem("gh-library-view") === "list") setView("list");
+    if (localStorage.getItem("gh-library-sort") === "az") setSort("az");
   } catch {}
 
   // Open a game from a link like /games?game=wingspan
@@ -387,6 +421,19 @@ const filledShelves = shelves
   .view-btn + .view-btn { border-left: 1px solid rgba(201, 168, 76, 0.2); }
   .view-btn:hover { color: var(--gold); }
   .view-btn.is-active { background: var(--gold); color: var(--black); }
+
+  .toolbar__sort {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .toolbar__sort[hidden] { display: none; }
+
+  /* A-Z list replaces the shelf-grouped list (and the shelf jump links) */
+  .library__az { display: none; }
+  .library__body.is-list.is-az .library__az { display: block; padding-top: 2rem; }
+  .library__body.is-list.is-az .library__cats,
+  .library__body.is-list.is-az .library__jump { display: none; }
 
   .toolbar__status {
     flex-basis: 100%;
@@ -551,5 +598,7 @@ const filledShelves = shelves
     .chip { flex: 1; }
     .toolbar__view { flex: 1 1 100%; margin-left: 0; }
     .view-btn { flex: 1; justify-content: center; }
+    .toolbar__sort { flex: 1 1 100%; }
+    .toolbar__sort .toolbar__chips { flex: 1; }
   }
 </style>

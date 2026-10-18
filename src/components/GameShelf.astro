@@ -6,6 +6,7 @@ import {
   formatTime,
   difficultyLabel,
   spineStyles,
+  shelves,
 } from "../data/games";
 
 export interface Props {
@@ -17,12 +18,17 @@ export interface Props {
   linked?: boolean;
   /** Also render a list version of the shelf (shown when a parent has the `is-list` class). */
   withList?: boolean;
+  /** Only render the list (no bookcase), with each game's shelf shown next to its name. */
+  listOnly?: boolean;
 }
 
-const { games, label, blurb, id, linked = false, withList = false } = Astro.props;
+const { games, label, blurb, id, linked = false, listOnly = false } = Astro.props;
+const withList = listOnly || Astro.props.withList;
 const styles = spineStyles(games);
+const shelfLabel = Object.fromEntries(shelves.map((s) => [s.key, s.label]));
 
 const dataAttrs = (game: Game) => ({
+  "data-shelf-label": shelfLabel[game.category],
   "data-game": slugify(game.name),
   "data-name": game.name,
   "data-category": game.category,
@@ -48,29 +54,31 @@ const dataAttrs = (game: Game) => ({
     </header>
   )}
 
-  <div class="shelf__case">
-    <div class="shelf__row">
-      {games.map((game, i) => {
-        const Tag = linked ? "a" : "button";
-        const s = styles[i];
-        return (
-          <div class="shelf__slot">
-            <Tag
-              class="spine"
-              href={linked ? `/games?game=${slugify(game.name)}` : undefined}
-              type={linked ? undefined : "button"}
-              aria-label={`${game.name} — ${formatPlayers(game.players)} players, ${formatTime(game.time)}`}
-              {...dataAttrs(game)}
-              style={`--spine-bg:${s.bg};--spine-fg:${s.fg};--spine-h:${s.height}px;--spine-pad:${s.pad}px`}
-            >
-              <span class="spine__title">{game.name}</span>
-              <span class="spine__players" aria-hidden="true">{formatPlayers(game.players)}</span>
-            </Tag>
-          </div>
-        );
-      })}
+  {!listOnly && (
+    <div class="shelf__case">
+      <div class="shelf__row">
+        {games.map((game, i) => {
+          const Tag = linked ? "a" : "button";
+          const s = styles[i];
+          return (
+            <div class="shelf__slot">
+              <Tag
+                class="spine"
+                href={linked ? `/games?game=${slugify(game.name)}` : undefined}
+                type={linked ? undefined : "button"}
+                aria-label={`${game.name}, ${formatPlayers(game.players)} players, ${formatTime(game.time)}`}
+                {...dataAttrs(game)}
+                style={`--spine-bg:${s.bg};--spine-fg:${s.fg};--spine-h:${s.height}px;--spine-pad:${s.pad}px`}
+              >
+                <span class="spine__title">{game.name}</span>
+                <span class="spine__players" aria-hidden="true">{formatPlayers(game.players)}</span>
+              </Tag>
+            </div>
+          );
+        })}
+      </div>
     </div>
-  </div>
+  )}
 
   {withList && (
     <div class="shelf__list" role="list">
@@ -86,7 +94,10 @@ const dataAttrs = (game: Game) => ({
           style={`--spine-bg:${styles[i].bg}`}
         >
           <span class="game-row__swatch" aria-hidden="true"></span>
-          <span class="game-row__name">{game.name}</span>
+          <span class="game-row__name">
+            {game.name}
+            {listOnly && <span class="game-row__shelf">{shelfLabel[game.category]}</span>}
+          </span>
           <span class="game-row__meta game-row__players">{formatPlayers(game.players)} <small>players</small></span>
           <span class="game-row__meta game-row__time">{formatTime(game.time)}</span>
           <span class="game-row__meta game-row__difficulty">
@@ -308,6 +319,14 @@ const dataAttrs = (game: Game) => ({
   .game-row__name {
     font-family: var(--font-serif);
     font-size: 1.02rem;
+  }
+  .game-row__shelf {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
   }
   .game-row__meta {
     font-size: 0.85rem;

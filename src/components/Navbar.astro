@@ -65,6 +65,7 @@
     line-height: 1;
   }
   .navbar__logo-text {
+    white-space: nowrap;
     font-family: "Playfair Display", Georgia, serif;
     font-size: 1.05rem;
     font-weight: 900;
@@ -165,6 +166,14 @@
   @media (max-width: 1024px) {
     .navbar__links {
       gap: 1.1rem;
+    }
+  }
+  @media (max-width: 900px) {
+    .navbar__links {
+      gap: 0.8rem;
+    }
+    .navbar__links li a {
+      font-size: 0.78rem;
     }
   }
   @media (max-width: 768px) {

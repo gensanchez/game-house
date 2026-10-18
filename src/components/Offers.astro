@@ -3,19 +3,20 @@ const offers = [
   {
     icon: "🎲",
     title: "Massive Game Library",
-    desc: "Over 100 carefully curated board games for every group size and play style — from fast party games to deep strategy epics. Not sure where to start? Our staff loves helping you find the perfect game.",
-    highlight: "100+ titles"
+    desc: "Over 200 carefully curated board games for every group size and play style, from fast party games to deep strategy epics. Not sure where to start? Our staff loves helping you find the perfect game.",
+    highlight: "200+ titles",
+    href: "/games"
   },
   {
     icon: "🏡",
     title: "Staff-Led Game Nights",
-    desc: "Once a month, our staff host a guided game session — perfect for newcomers or anyone who wants to try something new with a crew. Follow us on Instagram to catch the next one.",
+    desc: "Once a month, our staff host a guided game session. Perfect for newcomers or anyone who wants to try something new with a crew. Follow us on Instagram to catch the next one.",
     highlight: "Monthly event"
   },
   {
     icon: "☕",
     title: "Drinks & Snacks",
-    desc: "Keep it simple and keep it cozy. We've got coffee, hot chocolate, popcorn, and chips — everything you need to fuel a great game session without the distraction of a full menu.",
+    desc: "Keep it simple and keep it cozy. We've got coffee, hot chocolate, popcorn, and chips. Everything you need to fuel a great game session without the distraction of a full menu.",
     highlight: "Simple & cozy"
   },
   {
@@ -27,7 +28,7 @@ const offers = [
   {
     icon: "🎉",
     title: "Private & Group Events",
-    desc: "Planning a birthday, team outing, or a game night with a bigger crew? Reach out — we love hosting groups and making sure everyone leaves with a story to tell.",
+    desc: "Planning a birthday, team outing, or a game night with a bigger crew? Reach out! We love hosting groups and making sure everyone leaves with a story to tell.",
     highlight: "Groups welcome"
   },
   {
@@ -45,19 +46,27 @@ const offers = [
       <span class="section-label">Experience</span>
       <h2 class="offers__heading">What We Offer</h2>
       <div class="divider divider--center"></div>
-      <p class="offers__subheading">Everything you need for an unforgettable night out — or a perfect quiet afternoon in.</p>
+      <p class="offers__subheading">Everything you need for an unforgettable night out, or a perfect quiet afternoon in.</p>
     </div>
 
     <div class="offers__grid">
-      {offers.map((offer, i) => (
-        <article class="offer-card reveal" style={`animation-delay: ${i * 0.08}s`}>
-          <div class="offer-card__icon" aria-hidden="true">{offer.icon}</div>
-          <div class="offer-card__badge">{offer.highlight}</div>
-          <h3 class="offer-card__title">{offer.title}</h3>
-          <p class="offer-card__desc">{offer.desc}</p>
-          <div class="offer-card__accent"></div>
-        </article>
-      ))}
+      {offers.map((offer, i) => {
+        const Tag = offer.href ? "a" : "article";
+        return (
+          <Tag
+            class:list={["offer-card reveal", { "offer-card--link": offer.href }]}
+            href={offer.href}
+            style={`animation-delay: ${i * 0.08}s`}
+          >
+            <div class="offer-card__icon" aria-hidden="true">{offer.icon}</div>
+            <div class="offer-card__badge">{offer.highlight}</div>
+            <h3 class="offer-card__title">{offer.title}</h3>
+            <p class="offer-card__desc">{offer.desc}</p>
+            {offer.href && <span class="offer-card__more">Browse the library →</span>}
+            <div class="offer-card__accent"></div>
+          </Tag>
+        );
+      })}
     </div>
   </div>
 </section>
@@ -82,6 +91,15 @@ const offers = [
   transition: background 0.3s ease; cursor: default;
 }
 .offer-card:hover { background: #1e1c18; }
+.offer-card--link { display: block; cursor: pointer; }
+.offer-card--link:hover { background: #24211a; }
+.offer-card__more {
+  display: inline-block; margin-top: 1.1rem;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--gold);
+  transition: transform 0.25s ease;
+}
+.offer-card--link:hover .offer-card__more { transform: translateX(4px); }
 .offer-card:hover .offer-card__accent { opacity: 1; width: 100%; }
 .offer-card__accent {
   position: absolute; bottom: 0; left: 0; height: 2px; width: 0;
