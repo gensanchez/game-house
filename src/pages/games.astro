@@ -23,7 +23,6 @@ const filledShelves = shelves
       <div class="divider divider--center"></div>
       <p class="library__intro">
         200+ games and counting. Pull a box off the shelf to see who it's for.
-        Not sure how to play? Our staff will teach you.
       </p>
     </header>
 
@@ -129,7 +128,6 @@ const filledShelves = shelves
           <div><dt>Difficulty</dt><dd><span class="dots" id="gc-dots"></span> <span id="gc-difficulty"></span></dd></div>
         </dl>
         <p class="game-card__desc" id="gc-desc"></p>
-        <p class="game-card__teach">🙋 Never played it? Ask our staff and we'll teach you.</p>
         <a href="/#cta" class="game-card__cta">Reserve a Spot</a>
       </div>
     </dialog>
@@ -234,7 +232,8 @@ const filledShelves = shelves
     $("gc-dots").innerHTML = [1, 2, 3]
       .map((i) => `<i class="${i <= Number(d.difficulty) ? "on" : ""}"></i>`)
       .join("");
-    $("gc-desc").textContent = d.desc!;
+    $("gc-desc").textContent = d.desc ?? "";
+    $("gc-desc").hidden = !d.desc;
     history.replaceState(null, "", `?game=${d.game}`);
     dialog.showModal();
   }
@@ -559,11 +558,6 @@ const filledShelves = shelves
   }
   .game-card__stats :global(.dots i.on) { background: var(--gold); }
   .game-card__desc { font-size: 0.98rem; color: var(--cream); }
-  .game-card__teach {
-    margin-top: 0.9rem;
-    font-size: 0.85rem;
-    color: var(--cream-dim);
-  }
   .game-card__cta {
     display: block;
     margin-top: 1.5rem;

@@ -4,6 +4,7 @@
 //   time:       approximate minutes per game
 //   difficulty: 1 = Easy, 2 = Medium, 3 = Hard
 //   staffPick:  puts the game on the home page shelf
+//   desc:       leave as "" if unknown; the detail card just hides it
 // Player counts, times and difficulty are approximate — adjust as needed.
 
 export type Category =
@@ -76,7 +77,7 @@ export const games: Game[] = [
   { name: "Planted", category: "strategy", players: [2, 4], time: 30, difficulty: 1, desc: "Grow and care for a collection of house plants." },
   { name: "Plunder", category: "strategy", players: [2, 6], time: 60, difficulty: 2, desc: "A pirate's life: sail, trade and take over ships." },
   { name: "Race for the Galaxy", category: "strategy", players: [2, 4], time: 45, difficulty: 3, desc: "Build a galactic empire in this fast card-driven classic." },
-  { name: "Rats of Water", category: "strategy", players: [1, 4], time: 60, difficulty: 2, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
+  { name: "Rats of Water", category: "strategy", players: [1, 4], time: 60, difficulty: 2, desc: "" }, // TODO: confirm name/details with client
   { name: "River of Gold", category: "strategy", players: [2, 4], time: 45, difficulty: 2, desc: "Trade along a bustling river in Renaissance Italy." },
   { name: "Space Base", category: "strategy", players: [2, 5], time: 60, difficulty: 2, desc: "Roll dice to activate your fleet and grow your space base." },
   { name: "Splendor Duel", category: "strategy", players: [2, 2], time: 30, difficulty: 2, desc: "The two-player take on Splendor. Tense and quick." },
@@ -96,18 +97,18 @@ export const games: Game[] = [
   { name: "Loaded Questions", category: "party", players: [3, 6], time: 30, difficulty: 1, desc: "Guess who gave which answer to some very loaded questions." },
   { name: "Poetry for Neanderthals", category: "party", players: [2, 12], time: 20, difficulty: 1, desc: "Describe words using only one-syllable words, or get bonked." },
   { name: "Taboo", category: "party", players: [4, 10], time: 30, difficulty: 1, desc: "Get your team to guess the word without saying the forbidden ones." },
-  { name: "Taste Test", category: "party", players: [2, 8], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm details with client
+  { name: "Taste Test", category: "party", players: [2, 8], time: 30, difficulty: 1, desc: "" }, // TODO: confirm details with client
   { name: "The And", category: "party", players: [2, 6], time: 30, difficulty: 1, desc: "Conversation cards that spark real, honest talks." },
   { name: "Who's Most Likely", category: "party", players: [3, 10], time: 20, difficulty: 1, desc: "Vote on who in the group is most likely to… you'll see." },
   { name: "You're Getting Old", category: "party", players: [3, 8], time: 30, difficulty: 1, desc: "A hilarious party game about the joys of getting older." },
   { name: "Draw Your Own Conclusions", category: "party", players: [3, 8], time: 30, difficulty: 1, desc: "Doodle, guess and laugh at everyone's drawings." },
   { name: "Fog of Love", category: "party", players: [2, 2], time: 60, difficulty: 2, desc: "A romantic comedy board game for two." },
-  { name: "Is She Blonde?", category: "party", players: [2, 8], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
-  { name: "Joke's on Who?", category: "party", players: [2, 8], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
-  { name: "Like I Like My", category: "party", players: [3, 8], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
-  { name: "Moose Water", category: "party", players: [2, 8], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
+  { name: "Is She Blonde?", category: "party", players: [2, 8], time: 30, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
+  { name: "Joke's on Who?", category: "party", players: [2, 8], time: 30, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
+  { name: "Like I Like My", category: "party", players: [3, 8], time: 30, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
+  { name: "Moose Water", category: "party", players: [2, 8], time: 30, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
   { name: "Priorities", category: "party", players: [2, 6], time: 30, difficulty: 1, desc: "Guess how your friends rank life's little priorities." },
-  { name: "Russian Roulette", category: "party", players: [2, 8], time: 15, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
+  { name: "Russian Roulette", category: "party", players: [2, 8], time: 15, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
   { name: "Skull", category: "party", players: [3, 6], time: 30, difficulty: 1, desc: "Pure bluffing. Flowers or a skull?" },
   { name: "Trash Talk", category: "party", players: [2, 8], time: 30, difficulty: 1, desc: "The party game built on friendly trash talk." },
   { name: "Trouble with the In-Laws", category: "party", players: [3, 8], time: 30, difficulty: 1, desc: "A party game about the joys of family." },
@@ -156,15 +157,15 @@ export const games: Game[] = [
   { name: "Skip-Bo", category: "cards", players: [2, 6], time: 30, difficulty: 1, desc: "Be the first to empty your stockpile." },
   { name: "The Walking Dead Dice Game", category: "cards", players: [2, 6], time: 20, difficulty: 1, desc: "Roll for survival and avoid the walkers." },
   { name: "Uno", category: "cards", players: [2, 10], time: 20, difficulty: 1, desc: "Match colors, play Draw Fours and don't forget to yell UNO!" },
-  { name: "Blue Cocker", category: "cards", players: [2, 6], time: 20, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
-  { name: "Clash", category: "cards", players: [2, 4], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
-  { name: "Cosmo Lancer", category: "cards", players: [2, 4], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
+  { name: "Blue Cocker", category: "cards", players: [2, 6], time: 20, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
+  { name: "Clash", category: "cards", players: [2, 4], time: 30, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
+  { name: "Cosmo Lancer", category: "cards", players: [2, 4], time: 30, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
   { name: "Dice Throne", category: "cards", players: [2, 6], time: 45, difficulty: 2, desc: "Pick a hero and roll for epic dice battles." },
   { name: "Eternal: Chronicles of the Throne", category: "cards", players: [2, 4], time: 30, difficulty: 2, desc: "Strategic card battles for the throne." },
   { name: "Goat Lords", category: "cards", players: [2, 6], time: 20, difficulty: 1, desc: "Build a herd of goats and sabotage everyone else's." },
   { name: "Guardians' Call", category: "cards", players: [2, 2], time: 30, difficulty: 2, desc: "Two-player card battle between rival guardians." },
-  { name: "Karvi", category: "cards", players: [2, 6], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
-  { name: "Keep Link", category: "cards", players: [2, 6], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
+  { name: "Karvi", category: "cards", players: [2, 6], time: 30, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
+  { name: "Keep Link", category: "cards", players: [2, 6], time: 30, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
   { name: "King of Tokyo", category: "cards", players: [2, 6], time: 30, difficulty: 1, desc: "Giant monsters roll dice to smash Tokyo." },
   { name: "Llama", category: "cards", players: [2, 6], time: 20, difficulty: 1, desc: "Quick card game: get rid of your cards or drop out wisely." },
   { name: "Monopoly Deal", category: "cards", players: [2, 5], time: 15, difficulty: 1, desc: "The fast card-game version of Monopoly." },
@@ -174,11 +175,11 @@ export const games: Game[] = [
   { name: "Oh My Goods!", category: "cards", players: [2, 4], time: 30, difficulty: 2, desc: "Run medieval workshops and produce goods." },
   { name: "One Piece", category: "cards", players: [2, 2], time: 30, difficulty: 2, desc: "The One Piece card game. Set sail with the Straw Hats." }, // TODO: confirm name/details with client
   { name: "Port Royal", category: "cards", players: [2, 5], time: 30, difficulty: 1, desc: "Push your luck at the harbor and hire a crew." },
-  { name: "Quarmagedon", category: "cards", players: [2, 6], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
+  { name: "Quarmagedon", category: "cards", players: [2, 6], time: 30, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
   { name: "Radlands", category: "cards", players: [2, 2], time: 30, difficulty: 2, desc: "Defend your camps in a post-apocalyptic duel." },
   { name: "Selfish", category: "cards", players: [2, 6], time: 30, difficulty: 1, desc: "Survive in space at your crewmates' expense." },
-  { name: "Servd", category: "cards", players: [2, 6], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
-  { name: "Servd: Summer Daze", category: "cards", players: [2, 6], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
+  { name: "Servd", category: "cards", players: [2, 6], time: 30, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
+  { name: "Servd: Summer Daze", category: "cards", players: [2, 6], time: 30, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
   { name: "Sushi Go!", category: "cards", players: [2, 5], time: 15, difficulty: 1, desc: "Pass the sushi and grab the best combos." },
   { name: "Sushi Roll", category: "cards", players: [2, 5], time: 20, difficulty: 1, desc: "Sushi Go! with dice on a conveyor belt." },
   { name: "Uno Dice", category: "cards", players: [2, 10], time: 20, difficulty: 1, desc: "Uno, but with dice." },
@@ -221,13 +222,13 @@ export const games: Game[] = [
   { name: "Best Treehouse Ever", category: "family", players: [2, 4], time: 20, difficulty: 1, desc: "Draft rooms and build the best treehouse ever." },
   { name: "Camel Up", category: "family", players: [3, 8], time: 30, difficulty: 1, desc: "Bet on a wild, stacking camel race." },
   { name: "Dude Perfect", category: "family", players: [2, 6], time: 30, difficulty: 1, desc: "Trick-shot challenges inspired by Dude Perfect." },
-  { name: "Icaion", category: "family", players: [2, 6], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
+  { name: "Icaion", category: "family", players: [2, 6], time: 30, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
   { name: "Kabuto Sumo", category: "family", players: [2, 5], time: 30, difficulty: 1, desc: "Push your beetles to sumo-wrestle others off the ring." },
-  { name: "Ogre Objective 218", category: "family", players: [2, 6], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
+  { name: "Ogre Objective 218", category: "family", players: [2, 6], time: 30, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
   { name: "Pokémon: Labyrinth", category: "family", players: [2, 4], time: 20, difficulty: 1, desc: "Shift the maze and catch Pokémon." },
   { name: "Qwirkle", category: "family", players: [2, 4], time: 45, difficulty: 1, desc: "Match colors and shapes to score big." },
   { name: "Sequence Dice", category: "family", players: [2, 4], time: 20, difficulty: 1, desc: "Sequence with dice. Roll and get five in a row." },
-  { name: "The Great Escape", category: "family", players: [2, 6], time: 30, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm name/details with client
+  { name: "The Great Escape", category: "family", players: [2, 6], time: 30, difficulty: 1, desc: "" }, // TODO: confirm name/details with client
   { name: "The Princess Bride", category: "family", players: [2, 6], time: 30, difficulty: 1, desc: "Inconceivable! A game based on the classic film." },
   { name: "Tsuro", category: "family", players: [2, 8], time: 15, difficulty: 1, desc: "Lay paths and keep your dragon on the board." },
   { name: "Twister", category: "family", players: [2, 4], time: 15, difficulty: 1, desc: "Left foot red. Good luck." },
@@ -237,7 +238,7 @@ export const games: Game[] = [
   { name: "Checkers", category: "classics", players: [2, 2], time: 20, difficulty: 1, desc: "Jump, capture and king your pieces." },
   { name: "Chess", category: "classics", players: [2, 2], time: 30, difficulty: 3, desc: "The ultimate game of strategy. Checkmate." },
   { name: "Cups of Dice", category: "classics", players: [2, 6], time: 20, difficulty: 1, desc: "Six cups of dice, perfect for Liar's Dice, Farkle and more." },
-  { name: "Deck of Cards", category: "classics", players: [1, 8], time: 30, difficulty: 1, desc: "Rummy, Spades, Hearts… ask staff for their favorite house games." },
+  { name: "Deck of Cards", category: "classics", players: [1, 8], time: 30, difficulty: 1, desc: "Rummy, Spades, Hearts, Go Fish and plenty more." },
   { name: "Dice Games", category: "classics", players: [2, 8], time: 20, difficulty: 1, desc: "A collection of quick dice games for any group." },
   { name: "Mahjong", category: "classics", players: [2, 4], time: 90, difficulty: 3, desc: "The beautiful tile-matching game of skill and strategy." },
   { name: "Mancala", category: "classics", players: [2, 2], time: 15, difficulty: 1, desc: "Sow and capture stones in this ancient counting game." },
@@ -264,7 +265,7 @@ export const games: Game[] = [
   { name: "Old Bookstore Puzzle", category: "puzzles", players: [1, 4], time: 120, difficulty: 1, desc: "A cozy jigsaw puzzle, perfect with a coffee." },
   { name: "Sudoku", category: "puzzles", players: [1, 1], time: 20, difficulty: 2, desc: "The number-placement brain teaser." },
   { name: "Villainous Puzzle", category: "puzzles", players: [1, 4], time: 120, difficulty: 1, desc: "A jigsaw puzzle featuring Disney's greatest villains." },
-  { name: "Wonder Woman", category: "puzzles", players: [1, 4], time: 60, difficulty: 1, desc: "Ask our staff about this one!" }, // TODO: confirm with client what this game is
+  { name: "Wonder Woman", category: "puzzles", players: [1, 4], time: 60, difficulty: 1, desc: "" }, // TODO: confirm with client what this game is
 
   // ── After Dark (21+) ────────────────────────────────────────
   { name: "Buzzed", category: "adult", players: [4, 20], time: 30, difficulty: 1, desc: "The party game that gets everyone talking (and sipping)." },

@@ -5,13 +5,16 @@ const offers = [
     title: "Massive Game Library",
     desc: "Over 200 carefully curated board games for every group size and play style, from fast party games to deep strategy epics. Not sure where to start? Our staff loves helping you find the perfect game.",
     highlight: "200+ titles",
-    href: "/games"
+    href: "/games",
+    more: "Browse the library →"
   },
   {
     icon: "🏡",
     title: "Staff-Led Game Nights",
     desc: "Once a month, our staff host a guided game session. Perfect for newcomers or anyone who wants to try something new with a crew. Follow us on Instagram to catch the next one.",
-    highlight: "Monthly event"
+    highlight: "Monthly event",
+    href: "https://tinyurl.com/Game-House-Recurring-Events",
+    more: "Schedule & Sign-up →"
   },
   {
     icon: "☕",
@@ -56,13 +59,14 @@ const offers = [
           <Tag
             class:list={["offer-card reveal", { "offer-card--link": offer.href }]}
             href={offer.href}
+            {...(offer.href?.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
             style={`animation-delay: ${i * 0.08}s`}
           >
             <div class="offer-card__icon" aria-hidden="true">{offer.icon}</div>
             <div class="offer-card__badge">{offer.highlight}</div>
             <h3 class="offer-card__title">{offer.title}</h3>
             <p class="offer-card__desc">{offer.desc}</p>
-            {offer.href && <span class="offer-card__more">Browse the library →</span>}
+            {offer.more && <span class="offer-card__more">{offer.more}</span>}
             <div class="offer-card__accent"></div>
           </Tag>
         );
