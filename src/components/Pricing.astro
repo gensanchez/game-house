@@ -1,5 +1,4 @@
 ---
-
 ---
 
 <section class="pricing" id="pricing">
@@ -106,6 +105,14 @@
         class="pricing__footer-btn pricing__footer-btn--call"
       >
         Text or Call
+      </a>
+      <a
+        href="https://app.squareup.com/gift/ML4DRBT099FYG/order"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="pricing__footer-btn pricing__footer-btn--gift"
+      >
+        Buy a Gift Card
       </a>
     </div>
   </div>
@@ -308,12 +315,14 @@
     background: var(--gold-light);
     transform: translateY(-2px);
   }
-  .pricing__footer-btn--call {
+  .pricing__footer-btn--call,
+  .pricing__footer-btn--gift {
     background: transparent;
     color: var(--cream);
     border: 1px solid rgba(245, 239, 224, 0.2);
   }
-  .pricing__footer-btn--call:hover {
+  .pricing__footer-btn--call:hover,
+  .pricing__footer-btn--gift:hover {
     border-color: var(--gold);
     color: var(--gold);
     transform: translateY(-2px);

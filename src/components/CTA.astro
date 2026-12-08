@@ -7,7 +7,7 @@
 
   <div class="container cta__inner">
     <div class="cta__content reveal">
-      <div class="cta__actions">
+      <div class="cta__actions cta__actions--primary">
         <a
           href="https://instagram.com/thegamehouseri"
           target="_blank"
@@ -51,6 +51,42 @@
             <strong>Join Our Newsletter</strong>
           </span>
         </button>
+      </div>
+
+      <div class="cta__actions cta__actions--secondary">
+        <a
+          href="https://app.squareup.com/gift/ML4DRBT099FYG/order"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta__btn cta__btn--gold"
+        >
+          <span class="cta__btn-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+            </svg>
+          </span>
+          <span class="cta__btn-text">
+            <small>Give the Gift of Play</small>
+            <strong>Buy a Gift Card</strong>
+          </span>
+        </a>
+
+        <a
+          href="https://tinyurl.com/Game-House-Recurring-Events"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta__btn cta__btn--events"
+        >
+          <span class="cta__btn-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </span>
+          <span class="cta__btn-text">
+            <small>See What's Coming Up</small>
+            <strong>Events Calendar</strong>
+          </span>
+        </a>
       </div>
 
       <p class="cta__address">📍 1726 Smith Street, North Providence</p>
@@ -104,8 +140,9 @@
     gap: 1.25rem;
     justify-content: center;
     flex-wrap: wrap;
-    margin-bottom: 2rem;
   }
+  .cta__actions--primary { margin-bottom: 1.25rem; }
+  .cta__actions--secondary { margin-bottom: 2rem; }
   .cta__btn {
     display: inline-flex;
     align-items: center;
@@ -130,15 +167,27 @@
   .cta__btn-text { display: flex; flex-direction: column; gap: 0.1rem; }
   .cta__btn-text small { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.7; }
   .cta__btn-text strong { font-size: 1rem; font-weight: 700; letter-spacing: 0.02em; }
+
+  /* Gold */
   .cta__btn--gold { background: var(--gold); color: var(--black); box-shadow: 0 4px 20px rgba(201, 168, 76, 0.2); }
   .cta__btn--gold .cta__btn-icon { background: rgba(0, 0, 0, 0.15); }
   .cta__btn--gold:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 10px 35px rgba(201, 168, 76, 0.35); }
+
+  /* Instagram */
   .cta__btn--insta { background: transparent; color: var(--cream); border: 1px solid rgba(245, 239, 224, 0.2); }
   .cta__btn--insta .cta__btn-icon { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; }
   .cta__btn--insta:hover { border-color: rgba(245, 239, 224, 0.4); transform: translateY(-3px); background: rgba(255, 255, 255, 0.03); }
+
+  /* Newsletter */
   .cta__btn--newsletter { background: transparent; color: var(--cream); border: 1px solid rgba(245, 239, 224, 0.2); }
   .cta__btn--newsletter .cta__btn-icon { background: rgba(201, 168, 76, 0.15); color: var(--gold); }
   .cta__btn--newsletter:hover { border-color: var(--gold); transform: translateY(-3px); background: rgba(201, 168, 76, 0.05); }
+
+  /* Events Calendar */
+  .cta__btn--events { background: transparent; color: var(--cream); border: 1px solid rgba(245, 239, 224, 0.2); }
+  .cta__btn--events .cta__btn-icon { background: rgba(201, 168, 76, 0.15); color: var(--gold); }
+  .cta__btn--events:hover { border-color: var(--gold); transform: translateY(-3px); background: rgba(201, 168, 76, 0.05); }
+
   .cta__address { font-size: 0.85rem; color: rgba(201, 191, 168, 0.5); letter-spacing: 0.05em; max-width: unset; margin: 0 auto; }
   .cta__deco { position: absolute; inset: 0; pointer-events: none; user-select: none; }
   .cta__piece { position: absolute; color: rgba(201, 168, 76, 0.05); }
@@ -152,7 +201,9 @@
 
   @media (max-width: 600px) {
     .cta__btn { min-width: 100%; justify-content: center; text-align: center; }
-    .cta__actions { gap: 0.75rem; margin-bottom: 0; }
+    .cta__actions { gap: 0.75rem; }
+    .cta__actions--primary { margin-bottom: 0.75rem; }
+    .cta__actions--secondary { margin-bottom: 0; }
     .cta__piece { display: none; }
     .cta__address { display: none; }
   }
