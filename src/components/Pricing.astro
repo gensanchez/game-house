@@ -12,27 +12,27 @@
       </p>
     </div>
 
-    <div class="pricing__spectator reveal">
-      <span class="pricing__spectator-icon" aria-hidden="true">👀</span>
-      <span class="pricing__spectator-title">Spectator</span>
-      <span class="pricing__spectator-price">$0 admission</span>
-      <span class="pricing__spectator-note">Come hang out and watch the games.</span>
-    </div>
-
    <div class="pricing__grid">
-  <!-- Guest Player -->
+  <!-- General Admission -->
   <div class="pricing__card reveal">
     <div class="pricing__card-header">
       <span class="pricing__icon">🎮</span>
-      <h3 class="pricing__card-title">Guest Player</h3>
+      <h3 class="pricing__card-title">General Admission</h3>
       <p class="pricing__card-desc">Non-member rate</p>
     </div>
-    <div class="pricing__hero-price">
-      <span class="pricing__hero-amount">$5</span>
-      <span class="pricing__hero-unit">/day</span>
+    <div class="pricing__row pricing__row--standalone pricing__row--boxed">
+      <span class="pricing__row-label">👀 Spectator</span>
+      <span class="pricing__row-price pricing__row-price--sm">$0/day</span>
     </div>
-    <div class="pricing__hero-divider"></div>
-    <p class="pricing__card-note pricing__card-note--center">Unlimited play for the day.</p>
+    <div class="pricing__row pricing__row--standalone pricing__row--boxed">
+      <span class="pricing__row-label">🎲 Guest Player</span>
+      <span class="pricing__row-price pricing__row-price--sm">$5/day</span>
+    </div>
+    <p class="pricing__card-note pricing__card-note--center">
+      Spectators can come hang out and watch the games for free.
+      <br /><br />
+      Guest Players get unlimited play for the day.
+    </p>
   </div>
 
   <!-- Memberships -->
@@ -162,39 +162,6 @@
     margin: 0 auto;
     line-height: 1.7;
   }
-  .pricing__spectator {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    padding: 1rem 1.5rem;
-    margin-bottom: 1.5rem;
-    border: 1px solid rgba(201, 168, 76, 0.12);
-    background: rgba(201, 168, 76, 0.05);
-    text-align: center;
-  }
-  .pricing__spectator-icon {
-    font-size: 1.25rem;
-  }
-  .pricing__spectator-title {
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--cream);
-  }
-  .pricing__spectator-price {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--gold-light);
-  }
-  .pricing__spectator-note {
-    font-size: 0.8rem;
-    font-style: italic;
-    color: var(--cream-dim);
-    opacity: 0.8;
-  }
   .pricing__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -256,6 +223,9 @@
   }
   .pricing__row:hover {
     background: rgba(201, 168, 76, 0.04);
+  }
+  .pricing__row--boxed {
+    border: 1px solid rgba(201, 168, 76, 0.25);
   }
   .pricing__row--link {
     text-decoration: none;
