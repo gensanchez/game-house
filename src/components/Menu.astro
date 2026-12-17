@@ -1,0 +1,373 @@
+---
+interface Item {
+  name?: string;
+  note?: string;
+  sub?: string;
+  price?: string;
+  heading?: string;
+}
+
+const concessions: { title: string; items: Item[] }[] = [
+  {
+    title: "Snacks",
+    items: [
+      { name: "Candy", price: "$3" },
+      { name: "Popcorn", note: "$1 refill", price: "$3" },
+    ],
+  },
+  {
+    title: "Hot Bites",
+    items: [
+      { name: "Pretzels", price: "$4" },
+      { name: "Funnel Fries", price: "$6" },
+      { name: "Waffle Fries", price: "$5" },
+      { name: "Chicken Bites", price: "$7" },
+      { name: "Vegetable Spring Rolls", price: "$5" },
+    ],
+  },
+];
+
+const refreshments: Item[] = [
+  { name: "Hot Cocoa", price: "$3" },
+  { name: "Hot Tea", note: "$2 refill", price: "$4" },
+  { name: "Drip Coffee", note: "$2 refill", price: "$4" },
+  { name: "Bottled Water", price: "$2" },
+  { name: "Seltzer", price: "$3" },
+  { name: "Soda", price: "$3" },
+  { name: "Lemonade", price: "$3" },
+  { name: "Red Bull", price: "$4" },
+];
+
+const barLeft: { title: string; items: Item[] }[] = [
+  {
+    title: "Draft",
+    items: [
+      { name: "Bud Light", price: "$6 glass · $18 pitcher" },
+      { name: "Captain's Daughter", price: "$6 glass · $18 pitcher" },
+      { name: "Downeast Original Cider", price: "$6 glass · $18 pitcher" },
+    ],
+  },
+  {
+    title: "Bottles & Cans",
+    items: [
+      { name: "Corona Extra", price: "$5 bottle · $20 bucket" },
+      { name: "Truly Black Cherry", price: "$5 can · $20 bucket" },
+      { name: "Twisted Tea Original", price: "$5 can · $20 bucket" },
+      { name: "Whalers Rise", price: "$5 can · $20 bucket" },
+      { name: "Athletic Upside Dawn (NA)", price: "$5 can · $20 bucket" },
+    ],
+  },
+];
+
+const barRight: { title: string; items: Item[] }[] = [
+  {
+    title: "Wine",
+    items: [
+      { heading: "White" },
+      { name: "Clos du Bois", sub: "Chardonnay", price: "$8 glass · $28 bottle" },
+      { name: "House Pinot Grigio", price: "$6 glass · $20 bottle" },
+      { heading: "Red" },
+      { name: "Franciscan", sub: "Cabernet Sauvignon", price: "$8 glass · $28 bottle" },
+      { name: "House Pinot Noir", price: "$6 glass · $20 bottle" },
+      { heading: "Sparkling" },
+      { name: "La Marca Prosecco", price: "$8 single-serve bottle" },
+      { name: "La Marca Prosecco Rosé", price: "$8 single-serve bottle" },
+    ],
+  },
+  {
+    title: "Mimosas & Sangria",
+    items: [
+      { name: "Mimosas", price: "$6 glass · $20 flight" },
+      { name: "Sangria", price: "$6 glass · $28 pitcher" },
+    ],
+  },
+];
+---
+
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="menu__header reveal">
+      <span class="section-label">Eat &amp; Drink</span>
+      <h2 class="menu__heading">The Menu</h2>
+      <div class="divider divider--center"></div>
+      <p class="menu__subheading">
+        Snacks, hot bites, coffee, and a bar with beer and wine to keep the game going.
+      </p>
+    </div>
+
+    <div class="menu__grid">
+      <!-- Concessions -->
+      <div class="menu__card reveal">
+        <span class="menu__eyebrow">Concessions · Smith St</span>
+        <h3 class="menu__card-title">Snacks &amp; Hot Bites</h3>
+        {concessions.map((group) => (
+          <div class="menu__group">
+            <h4 class="menu__group-title">{group.title}</h4>
+            {group.items.map((item) => (
+              <div class="menu__item">
+                <div class="menu__item-main">
+                  <span class="menu__item-name">
+                    {item.name}
+                    {item.note && <span class="menu__item-note">({item.note})</span>}
+                  </span>
+                </div>
+                <span class="menu__item-price">{item.price}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <!-- Refreshments -->
+      <div class="menu__card reveal">
+        <span class="menu__eyebrow">Refreshments · Centredale</span>
+        <h3 class="menu__card-title">Drinks</h3>
+        <div class="menu__group">
+          {refreshments.map((item) => (
+            <div class="menu__item">
+              <div class="menu__item-main">
+                <span class="menu__item-name">
+                  {item.name}
+                  {item.note && <span class="menu__item-note">({item.note})</span>}
+                </span>
+              </div>
+              <span class="menu__item-price">{item.price}</span>
+            </div>
+          ))}
+        </div>
+        <p class="menu__card-note">Looking for something stronger? Check out The Bar below.</p>
+      </div>
+
+      <!-- Bar -->
+      <div class="menu__card menu__card--wide reveal">
+        <span class="menu__eyebrow">The Bar · The Game House</span>
+        <h3 class="menu__card-title">Beer, Wine &amp; More</h3>
+        <div class="menu__bar-cols">
+          <div class="menu__bar-col">
+            {barLeft.map((group) => (
+              <div class="menu__group">
+                <h4 class="menu__group-title">{group.title}</h4>
+                {group.items.map((item) => (
+                  <div class="menu__item">
+                    <div class="menu__item-main">
+                      <span class="menu__item-name">{item.name}</span>
+                      {item.sub && <span class="menu__item-sub">{item.sub}</span>}
+                    </div>
+                    <span class="menu__item-price">{item.price}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div class="menu__bar-col">
+            {barRight.map((group) => (
+              <div class="menu__group">
+                <h4 class="menu__group-title">{group.title}</h4>
+                {group.items.map((item) =>
+                  item.heading ? (
+                    <p class="menu__subheading-label">{item.heading}</p>
+                  ) : (
+                    <div class="menu__item">
+                      <div class="menu__item-main">
+                        <span class="menu__item-name">{item.name}</span>
+                        {item.sub && <span class="menu__item-sub">{item.sub}</span>}
+                      </div>
+                      <span class="menu__item-price">{item.price}</span>
+                    </div>
+                  )
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="menu__tagline reveal">Play. Connect. Stay awhile.</p>
+  </div>
+</section>
+
+<style>
+  .menu {
+    padding: var(--section-pad);
+    background: var(--black-soft);
+    position: relative;
+  }
+  .menu::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.3), transparent);
+  }
+  .menu__header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .menu__heading {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+  }
+  .menu__subheading {
+    color: var(--cream-dim);
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+  .menu__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .menu__card {
+    background: var(--black-card);
+    border: 1px solid rgba(201, 168, 76, 0.12);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    transition: border-color 0.3s ease;
+  }
+  .menu__card:hover {
+    border-color: rgba(201, 168, 76, 0.3);
+  }
+  .menu__card--wide {
+    grid-column: 1 / -1;
+  }
+  .menu__eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .menu__card-title {
+    font-size: 1.4rem;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-top: -0.75rem;
+  }
+  .menu__group {
+    display: flex;
+    flex-direction: column;
+  }
+  .menu__group + .menu__group {
+    margin-top: 0.75rem;
+  }
+  .menu__group-title {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+    margin-bottom: 0.25rem;
+  }
+  .menu__subheading-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin: 0.6rem 0 0.1rem;
+    max-width: unset;
+    font-weight: 600;
+  }
+  .menu__item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.08);
+  }
+  .menu__item:last-child {
+    border-bottom: none;
+  }
+  .menu__item-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .menu__item-name {
+    font-size: 0.92rem;
+    color: var(--cream);
+    font-weight: 500;
+  }
+  .menu__item-note {
+    font-size: 0.72rem;
+    color: var(--gold);
+    margin-left: 0.4rem;
+    font-weight: 400;
+  }
+  .menu__item-sub {
+    font-size: 0.72rem;
+    color: var(--cream-dim);
+    opacity: 0.8;
+  }
+  .menu__item-price {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .menu__card-note {
+    font-size: 0.78rem;
+    color: var(--cream-dim);
+    font-style: italic;
+    opacity: 0.8;
+    max-width: unset;
+    margin-top: auto;
+  }
+  .menu__bar-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+  }
+  .menu__bar-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .menu__bar-col .menu__group + .menu__group {
+    margin-top: 0;
+  }
+  .menu__tagline {
+    text-align: center;
+    margin: 3rem auto 0;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    max-width: unset;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .menu__grid {
+      grid-template-columns: 1fr;
+    }
+    .menu__bar-cols {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .menu__card {
+      padding: 1.5rem 1.25rem;
+    }
+    .menu__item {
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+    }
+    .menu__tagline {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+    }
+  }
+</style>
