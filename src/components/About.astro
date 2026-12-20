@@ -68,17 +68,6 @@
     position: relative;
     overflow: hidden;
   }
-  .about::before {
-    content: '"';
-    position: absolute;
-    top: -2rem;
-    left: -1rem;
-    font-size: 20rem;
-    color: rgba(201, 168, 76, 0.03);
-    line-height: 1;
-    pointer-events: none;
-    user-select: none;
-  }
   .about__inner {
     display: grid;
     grid-template-columns: 1fr 1.1fr;
@@ -181,6 +170,9 @@
   }
 
   @media (max-width: 600px) {
+    .about {
+      padding-top: 2rem;
+    }
     .about__inner {
       text-align: center;
     }
